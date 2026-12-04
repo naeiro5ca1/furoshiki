@@ -1,0 +1,18 @@
+[package]
+name = "furoshiki"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Emacs の dired 風に操作する、端末で動くファイラー"
+license = "MIT OR Apache-2.0"
+
+# コマンド名はパッケージ名と別に決められる（仮に furo。変えるときはここだけ直す）
+[[bin]]
+name = "furo"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = "0.4.45"
+ratatui = "0.30.2"
+unicode-width = "0.2.3"

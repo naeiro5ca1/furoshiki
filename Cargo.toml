@@ -5,6 +5,9 @@ edition = "2024"
 rust-version = "1.88"
 description = "Emacs の dired 風に操作する、端末で動くファイラー"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/naeiro5ca1/furoshiki"
+keywords = ["dired", "emacs", "file-manager", "tui", "ratatui"]
+categories = ["command-line-utilities", "filesystem"]
 
 # コマンド名はパッケージ名と別に決められる（仮に furo。変えるときはここだけ直す）
 [[bin]]

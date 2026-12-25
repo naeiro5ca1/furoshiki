@@ -30,6 +30,8 @@ pub type Plan = Vec<(PathBuf, PathBuf)>;
 /// - 行き先が既存のディレクトリなら、その中へ同じ名前で置く
 /// - そうでなく対象が1つなら、行き先の名前にする（リネーム）
 /// - 対象が複数なのに行き先がディレクトリでなければエラー
+///
+/// 上書きでは行き先を先にゴミ箱へ移すので、移動元まで巻き込む組み合わせはここで断る。
 pub fn plan(sources: &[PathBuf], target: &Path) -> Result<Plan, String> {
     let into_dir = target.is_dir();
     if !into_dir && sources.len() > 1 {
@@ -52,13 +54,22 @@ pub fn plan(sources: &[PathBuf], target: &Path) -> Result<Plan, String> {
         } else {
             target.to_path_buf()
         };
-        if dst == *src {
+        // シンボリックリンク経由の別名でも見分けられるよう、実際の場所で比べる
+        let (real_src, real_dst) = (real_location(src), real_location(&dst));
+        if real_dst == real_src {
             return Err(format!("{}: 移動元と行き先が同じです", src.display()));
         }
-        if is_real_dir(src) && dst.starts_with(src) {
+        if is_real_dir(src) && real_dst.starts_with(&real_src) {
             return Err(format!(
                 "{}: ディレクトリを自分自身の中には置けません",
                 src.display()
+            ));
+        }
+        // 行き先がリンクのときは、移動元のパスがそのリンクを通る場合も巻き込まれる
+        if real_src.starts_with(&real_dst) || src.starts_with(&dst) {
+            return Err(format!(
+                "{}: 移動元を含むディレクトリは上書きできません",
+                dst.display()
             ));
         }
         plan.push((src.clone(), dst));
@@ -166,6 +177,17 @@ fn exists(p: &Path) -> bool {
     fs::symlink_metadata(p).is_ok()
 }
 
+/// 途中のシンボリックリンクを解決した場所。
+/// 最後の要素はたどらない（リンク自体を操作の対象とするため）。まだ存在しなくてもよい
+fn real_location(p: &Path) -> PathBuf {
+    match (p.parent(), p.file_name()) {
+        (Some(parent), Some(name)) => parent
+            .canonicalize()
+            .map_or_else(|_| p.to_path_buf(), |d| d.join(name)),
+        _ => p.to_path_buf(),
+    }
+}
+
 /// リンクをたどらずにディレクトリか
 fn is_real_dir(p: &Path) -> bool {
     fs::symlink_metadata(p).is_ok_and(|m| m.is_dir())
@@ -228,6 +250,43 @@ mod tests {
         assert!(plan(&two, &d.join("nope")).is_err());
         // 親ディレクトリがない
         assert!(plan(&src, &d.join("no/such")).is_err());
+        fs::remove_dir_all(d).unwrap();
+    }
+
+    /// x/x を x の親へ置くと、行き先の x は移動元を含んでいる。
+    /// 上書きすると移動元ごとゴミ箱へ移ってしまうので、計画の時点で断る
+    #[test]
+    fn plan_refuses_to_overwrite_ancestor_of_source() {
+        let d = tmp("ancestor");
+        fs::create_dir_all(d.join("x/x")).unwrap();
+        fs::write(d.join("x/x/f.txt"), "hello").unwrap();
+        assert!(plan(&[d.join("x/x")], &d).is_err());
+        // ファイルでも同じ
+        fs::create_dir(d.join("y")).unwrap();
+        fs::write(d.join("y/y"), "hello").unwrap();
+        assert!(plan(&[d.join("y/y")], &d).is_err());
+        // 同名でも移動元を含まないディレクトリなら上書きできる
+        fs::create_dir(d.join("dest/x")).unwrap();
+        assert!(plan(&[d.join("x/x")], &d.join("dest")).is_ok());
+        fs::remove_dir_all(d).unwrap();
+    }
+
+    /// 文字列としては違うパスでも、シンボリックリンク経由で同じ場所を指していれば断る
+    #[test]
+    fn plan_sees_through_symlinked_directories() {
+        let d = tmp("symlink");
+        std::os::unix::fs::symlink(&d, d.join("alias")).unwrap();
+        let src = vec![d.join("src")];
+        // 移動元と同じ場所
+        assert!(plan(&src, &d.join("alias")).is_err());
+        assert!(plan(&src, &d.join("alias/src")).is_err());
+        // 自分自身の中
+        assert!(plan(&src, &d.join("alias/src/deep")).is_err());
+        // 移動元を含むディレクトリの上書き
+        fs::create_dir_all(d.join("x/x")).unwrap();
+        assert!(plan(&[d.join("x/x")], &d.join("alias")).is_err());
+        // リンク自体はリンク先と別物なので、別の名前にリネームできる
+        assert!(plan(&[d.join("alias")], &d.join("alias2")).is_ok());
         fs::remove_dir_all(d).unwrap();
     }
 

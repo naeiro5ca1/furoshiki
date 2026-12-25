@@ -46,6 +46,7 @@ D -rw-r--r--    31K Dec 05 01:24 Cargo.lock │  -rw-r--r--   9.6K Dec 05 01:26 
 cargo build --release
 ./target/release/furo            # カレントディレクトリを開く
 ./target/release/furo ~/Documents
+./target/release/furo --help     # 使い方（--version でバージョン）
 ```
 
 開発中は `cargo run -- <ディレクトリ>` でも起動できます。

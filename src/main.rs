@@ -1,4 +1,5 @@
 mod app;
+mod cli;
 mod fileops;
 mod keymap;
 mod killring;
@@ -9,19 +10,32 @@ mod ui;
 mod undo;
 mod window;
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use anyhow::Result;
 use ratatui::DefaultTerminal;
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
 
 use app::{App, External};
+use cli::Cli;
 
 fn main() -> Result<()> {
     // 引数でディレクトリを指定できる（省略時はカレントディレクトリ）
-    let dir = match std::env::args().nth(1) {
-        Some(d) => PathBuf::from(d),
-        None => std::env::current_dir()?,
+    let dir = match cli::parse(std::env::args_os().skip(1)) {
+        Ok(Cli::Open(Some(dir))) => dir,
+        Ok(Cli::Open(None)) => std::env::current_dir()?,
+        Ok(Cli::Help) => {
+            print!("{}", cli::HELP);
+            return Ok(());
+        }
+        Ok(Cli::Version) => {
+            println!("furo {}", env!("CARGO_PKG_VERSION"));
+            return Ok(());
+        }
+        Err(msg) => {
+            eprintln!("furo: {msg}\n使い方は furo --help で確認できます");
+            std::process::exit(2);
+        }
     };
     let mut app = App::new(&dir)?;
 

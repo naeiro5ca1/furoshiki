@@ -13,17 +13,9 @@ Emacs の dired の操作感を持つ、端末で動くファイラーです（R
 dired を再現するだけでなく、**Emacs の考え方をファイル操作に持ち込む**ことを目指しています。
 kill ring、undo、キーボードマクロ、ウィンドウ分割といった Emacs の道具が、ファイルに対してそのまま使えます。
 
-画面のイメージ（左右に分割し、マクロを記録中）：
+左の `~/Downloads` で 2 件を切り取った（薄い表示）ところ。`D` は削除の印、`*` はマークです。
 
-```
-  ~/src/furoshiki:                          │  ~/src/furoshiki/src:
-  drwxr-xr-x   4.0K Dec 05 01:25 src        │  -rw-r--r--    52K Dec 05 01:30 app.rs
-* -rw-r--r--    256 Dec 05 01:24 Cargo.toml │  -rw-r--r--   8.1K Dec 05 01:20 fileops.rs
-D -rw-r--r--    31K Dec 05 01:24 Cargo.lock │  -rw-r--r--   9.6K Dec 05 01:26 keymap.rs
-  -rw-r--r--   3.0K Dec 05 01:40 README.md  │  -rw-r--r--   3.1K Dec 05 01:20 main.rs
- -:--- furoshiki  2/4  *1 D1  (Dired by n… │ -:--- src  1/11  *0 D0  (Dired by name …
-マクロの記録を開始しました（C-x ) で終了）
-```
+![furoshiki の画面。左に Downloads、右上に Archive、右下に Pictures を表示した3分割。切り取ったファイルは薄く、削除の印を付けたファイルは赤く、マークしたファイルは黄色で表示されている](docs/screenshot.png)
 
 ## 特徴
 

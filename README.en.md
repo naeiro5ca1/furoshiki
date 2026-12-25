@@ -15,17 +15,9 @@ the kill ring, undo, keyboard macros and window splitting all work directly on f
 
 > **Note:** The messages, prompts and `--help` output are currently in Japanese only, as are the documents under `docs/`.
 
-A sketch of the screen, split side by side while recording a macro (the bottom line says "Started recording a macro; `C-x )` to finish"):
+Two files have just been cut in `~/Downloads` on the left (dimmed). `D` flags files for deletion and `*` marks files.
 
-```
-  ~/src/furoshiki:                          │  ~/src/furoshiki/src:
-  drwxr-xr-x   4.0K Dec 05 01:25 src        │  -rw-r--r--    52K Dec 05 01:30 app.rs
-* -rw-r--r--    256 Dec 05 01:24 Cargo.toml │  -rw-r--r--   8.1K Dec 05 01:20 fileops.rs
-D -rw-r--r--    31K Dec 05 01:24 Cargo.lock │  -rw-r--r--   9.6K Dec 05 01:26 keymap.rs
-  -rw-r--r--   3.0K Dec 05 01:40 README.md  │  -rw-r--r--   3.1K Dec 05 01:20 main.rs
- -:--- furoshiki  2/4  *1 D1  (Dired by n… │ -:--- src  1/11  *0 D0  (Dired by name …
-マクロの記録を開始しました（C-x ) で終了）
-```
+![furoshiki split into three windows: Downloads on the left, Archive at the top right and Pictures at the bottom right. Cut files are dimmed, files flagged for deletion are red and marked files are yellow](docs/screenshot.png)
 
 ## Features
 

@@ -1,5 +1,9 @@
 # furoshiki
 
+[![CI](https://github.com/naeiro5ca1/furoshiki/actions/workflows/ci.yml/badge.svg)](https://github.com/naeiro5ca1/furoshiki/actions/workflows/ci.yml)
+
+日本語 | [English](README.en.md)
+
 Emacs の dired の操作感を持つ、端末で動くファイラーです（Rust + [ratatui](https://ratatui.rs/)）。
 コマンド名は `fusi`（ふし）です。訓令式のつづり **fu**ro**si**ki から取りました。
 
@@ -40,17 +44,22 @@ D -rw-r--r--    31K Dec 05 01:24 Cargo.lock │  -rw-r--r--   9.6K Dec 05 01:26 
 - Rust 1.88 以降（edition 2024）
 - 端末内で動くエディタ（`$VISUAL` → `$EDITOR` → `vi` の順に使います）
 
-## ビルドと起動
+## インストール
 
 ```sh
-cargo build --release
-./target/release/fusi            # カレントディレクトリを開く
-./target/release/fusi ~/Documents
-./target/release/fusi --help     # 使い方（--version でバージョン）
+cargo install --locked --git https://github.com/naeiro5ca1/furoshiki
 ```
 
-開発中は `cargo run -- <ディレクトリ>` でも起動できます。
-`cargo install --path .` で `~/.cargo/bin/fusi` にインストールできます。
+`~/.cargo/bin/fusi` に入ります。同じコマンドをもう一度実行すると、最新版に更新できます。
+アンインストールは `cargo uninstall furoshiki` です。
+
+## 起動
+
+```sh
+fusi              # カレントディレクトリを開く
+fusi ~/Documents
+fusi --help       # 使い方（--version でバージョン）
+```
 
 ## 基本操作
 
@@ -98,6 +107,9 @@ C-u 0 C-x e                 ← 最後の行まで繰り返す
 ## 開発
 
 ```sh
+git clone https://github.com/naeiro5ca1/furoshiki
+cd furoshiki
+cargo run -- ~/Documents     # ビルドして起動
 cargo test                   # 自動テスト（本物のゴミ箱は使いません）
 cargo clippy --all-targets   # 静的解析
 ```

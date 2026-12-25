@@ -9,9 +9,9 @@ repository = "https://github.com/naeiro5ca1/furoshiki"
 keywords = ["dired", "emacs", "file-manager", "tui", "ratatui"]
 categories = ["command-line-utilities", "filesystem"]
 
-# コマンド名はパッケージ名と別に決められる（仮に furo。変えるときはここだけ直す）
+# コマンド名はパッケージ名と別にする（furosiki の fu と si から）
 [[bin]]
-name = "furo"
+name = "fusi"
 path = "src/main.rs"
 
 [dependencies]

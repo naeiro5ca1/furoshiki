@@ -1,7 +1,7 @@
 # furoshiki
 
 Emacs の dired の操作感を持つ、端末で動くファイラーです（Rust + [ratatui](https://ratatui.rs/)）。
-コマンド名は `furo` です。
+コマンド名は `fusi`（ふし）です。訓令式のつづり **fu**ro**si**ki から取りました。
 
 名前は風呂敷から。あちこちのディレクトリからファイルを拾って包み（`C-w` / `M-w`）、
 運んだ先で広げる（`C-y`）という、このファイラーの kill ring の使い方を表しています。
@@ -44,13 +44,13 @@ D -rw-r--r--    31K Dec 05 01:24 Cargo.lock │  -rw-r--r--   9.6K Dec 05 01:26 
 
 ```sh
 cargo build --release
-./target/release/furo            # カレントディレクトリを開く
-./target/release/furo ~/Documents
-./target/release/furo --help     # 使い方（--version でバージョン）
+./target/release/fusi            # カレントディレクトリを開く
+./target/release/fusi ~/Documents
+./target/release/fusi --help     # 使い方（--version でバージョン）
 ```
 
 開発中は `cargo run -- <ディレクトリ>` でも起動できます。
-`cargo install --path .` で `~/.cargo/bin/furo` にインストールできます。
+`cargo install --path .` で `~/.cargo/bin/fusi` にインストールできます。
 
 ## 基本操作
 

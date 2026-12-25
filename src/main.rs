@@ -29,11 +29,11 @@ fn main() -> Result<()> {
             return Ok(());
         }
         Ok(Cli::Version) => {
-            println!("furo {}", env!("CARGO_PKG_VERSION"));
+            println!("fusi {}", env!("CARGO_PKG_VERSION"));
             return Ok(());
         }
         Err(msg) => {
-            eprintln!("furo: {msg}\n使い方は furo --help で確認できます");
+            eprintln!("fusi: {msg}\n使い方は fusi --help で確認できます");
             std::process::exit(2);
         }
     };
